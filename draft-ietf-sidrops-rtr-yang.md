@@ -68,6 +68,7 @@ author:
     city: Chaoyang Beijing, 100102
     country: China
     email: madi@zdns.cn
+
 contributor:
  -
     fullname: Mengxiao Chen
@@ -174,74 +175,16 @@ informative:
   RFC3849:
   RFC4252:
   RFC5398:
-    title: "Autonomous System (AS) Number Reservation for Documentation Use"
-    target: https://www.rfc-editor.org/info/rfc5398
-    author:
-      - ins: G. Huston
-    date: December 2008
-    seriesinfo:
-      RFC: 5398
-      DOI: 10.17487/RFC5398
   RFC5737:
-    title: "IPv4 Address Blocks Reserved for Documentation"
-    target: https://www.rfc-editor.org/info/rfc5737
-    author:
-      - ins: J. Arkko
-      - ins: M. Cotton
-      - ins: L. Vegoda
-    date: January 2010
-    seriesinfo:
-      RFC: 5737
-      DOI: 10.17487/RFC5737
   RFC6151:
-    title: "Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms"
-    target: https://www.rfc-editor.org/info/rfc6151
-    author:
-      - ins: S. Turner
-      - ins: L. Chen
-    date: March 2011
   RFC6241:
   RFC6952:
-    title: "Analysis of BGP, LDP, PCEP, and MSDP Issues According to the Keying and Authentication for Routing Protocols (KARP) Design Guide"
-    target: https://www.rfc-editor.org/info/rfc6952
-    author:
-      - ins: M. Jethanandani
-      - ins: K. Patel
-      - ins: L. Zheng
-    date: May 2013
   RFC7942:
-    title: "Improving Awareness of Running Code: The Implementation Status Section"
-    target: https://www.rfc-editor.org/info/rfc7942
-    author:
-      - ins: Y. Sheffer
-      - ins: A. Farrel
-    date: July 2016
-    seriesinfo:
-      BCP: 205
-      RFC: 7942
-      DOI: 10.17487/RFC7942
   RFC8040:
-    title: "RESTCONF Protocol"
-    target: https://www.rfc-editor.org/info/rfc8040
-    author:
-      - ins: A. Bierman
-      - ins: M. Bjorklund
-      - ins: K. Watsen
-    date: January 2017
-    seriesinfo:
-      RFC: 8040
-      DOI: 10.17487/RFC8040
   RFC8340:
+  RFC8792:
   RFC9000:
   RFC9846:
-    title: "The Transport Layer Security (TLS) Protocol Version 1.3"
-    target: https://www.rfc-editor.org/info/rfc9846
-    author:
-      - ins: E. Rescorla
-    date: July 2026
-    seriesinfo:
-      RFC: 9846
-      DOI: 10.17487/RFC9846
   RFC9907:
 
 --- abstract
@@ -286,7 +229,7 @@ Tree diagrams used in this document follow the notation defined in {{RFC8340}}.
 # Data Model Overview
 {: #data-model-overview}
 
-This document defines two IETF YANG modules: "ietf-rpki-rtr" ({{rpki-to-router-yang-module}}) and "ietf-rpki-table" ({{rpki-table-yang-module}}). The document also creates three IANA-maintained YANG modules: "iana-rpki-pdu" ({{iana-pdu-type-module}}) and "iana-rpki-error" ({{iana-error-type-module}}).
+This document defines two IETF YANG modules: "ietf-rpki-rtr" ({{rpki-to-router-yang-module}}) and "ietf-rpki-table" ({{rpki-table-yang-module}}). The document also creates two IANA-maintained YANG modules: "iana-rpki-pdu" ({{iana-pdu-type-module}}) and "iana-rpki-error" ({{iana-error-type-module}}).
 
 The "ietf-rpki-rtr" YANG module provides the methods for managing RTR protocol. It includes:
 
@@ -305,7 +248,7 @@ The IANA-maintained "iana-rpki-pdu" YANG module exposes the IANA "rpki-rtr-pdu" 
 
 The IANA-maintained "iana-rpki-error" YANG module exposes the IANA "rpki-rtr-error" registry ({{IANA-RPKI-ERROR}}) as the enumeration type "rpki-error-type". It is imported by "ietf-rpki-rtr", which uses "rpki-error-type" as the key of the "error-pdu-counter" list inside the "error-pdu-counters" container.
 
-The "ietf-rpki-rtr" module defines the following YANG features ({{Section-5.6.2 of RFC7950}) to make portions of the data model conditional: the 'router-key' feature indicates support for Router Key records and the 'aspa' feature indicates support for ASPA records. The "ietf-rpki-table" module imports these features to make its record tables conditional. Support for Validated ROA Payload (VRP) records is mandatory and is not conditioned by a feature; the corresponding VRP data nodes are therefore always present.
+The "ietf-rpki-rtr" module defines the following YANG features ({{Section 5.6.2 of RFC7950}}) to make portions of the data model conditional: the 'router-key' feature indicates support for Router Key records and the 'aspa' feature indicates support for ASPA records. The "ietf-rpki-table" module imports these features to make its record tables conditional. Support for Validated ROA Payload (VRP) records is mandatory and is not conditioned by a feature; the corresponding VRP data nodes are therefore always present.
 
 # RPKI-to-Router (RTR) YANG Module
 {: #rpki-to-router-yang-module}
@@ -914,13 +857,13 @@ module ietf-rpki-rtr {
       units "percent";
       description
         "Specifies the threshold percentage for record maximum
-         number. 
-         
+         number.
+
          When the number of records of the corresponding type
          received from the RPKI cache server reaches this
          percentage of 'max-number', the action configured in
          'over-threshold-action' is applied.
-         
+
          If this leaf is not configured, the record count
          threshold is not applied and only 'max-number' is
          enforced.";
@@ -990,7 +933,7 @@ module ietf-rpki-rtr {
                the connection to the RPKI cache server. This may be
                expressed as either an IP address or reference to the
                name of an interface.
-               
+
                The local address must belong to the same address
                family as the 'server-address' leaf (both IPv4 or
                both IPv6).  A mismatch between the two address
@@ -1005,7 +948,7 @@ module ietf-rpki-rtr {
             description
               "The local port number for the connection to the RPKI
                cache server.
-               
+
                If this leaf is not configured, no default value
                is assumed: the implementation lets the local
                transport stack select an ephemeral source port
@@ -1015,8 +958,8 @@ module ietf-rpki-rtr {
             type boolean;
             default "true";
             description
-              "Whether the RPKI cache server is enabled (when set to 'true')
-               or disabled (when set to 'false').";
+              "Whether the RPKI cache server is enabled (when set
+               to 'true') or disabled (when set to 'false').";
           }
           leaf preference {
             type uint32;
@@ -1041,7 +984,7 @@ module ietf-rpki-rtr {
             units "minutes";
             description
               "Time interval for the reconnection timer.
-              
+
                The value range '1..30000' is defined by this
                module, not by the RTR protocol itself. The
                reconnection timer is related to the retry
@@ -1078,7 +1021,7 @@ module ietf-rpki-rtr {
             config false;
             description
               "The session state.
-               
+
                These states are defined by this module and are
                not enumerated in the RTR protocol specification
                itself. Their semantics correspond to the RTR
@@ -1227,7 +1170,7 @@ module ietf-rpki-rtr {
             description
               "State information relating to the connection
                with the RPKI cache server.
-               
+
                These timestamps in this container can be correlated
                with the 'refresh-interval' and 'expire-interval' in
                the 'protocol-data' container to detect anomalies:
@@ -1395,7 +1338,7 @@ module ietf-rpki-rtr {
                  configured, implementations should choose a value
                  that is at least twice the configured
                  refresh-interval.
-                 
+
                  The rule that the hold-interval must be at least
                  twice the refresh-interval is defined by this
                  module, not by the RTR protocol itself. The
@@ -2044,7 +1987,7 @@ module ietf-rpki-table {
                 description
                   "The maximum length of a more-specific IPv4 prefix
                    that is still covered by this Validated ROA
-                   Payload, i.e. the upper bound of the 
+                   Payload, i.e. the upper bound of the
                    prefix-length range '[prefix-length .. max-len]'
                    used for origin validation.
 
@@ -2557,12 +2500,12 @@ Thanks to Per Andersson for the Yangdoctors Early review.
 
 Thanks to Mohamed Boucadair for the AD review.
 
-
 --- back
+
 # IANA-Maintained PDU Type YANG Module
 {: #iana-pdu-type-module}
 
-This YANG module mirrors the IANA "rpki-rtr-pdu" registry ({{IANA-RPKI-PDU}}.
+This YANG module mirrors the IANA "rpki-rtr-pdu" registry {{IANA-RPKI-PDU}}.
 
 > Note to the RFC Editor: "RFC XXXX" in this YANG module must be replaced by RFC number assigned to this document and "RFC ZZZZ" with the RFC number assigned to {{I-D.ietf-sidrops-8210bis}}. Also, Please remove this appendix from the final RFC.
 
@@ -2682,10 +2625,9 @@ module iana-rpki-pdu {
 # IANA-Maintained Error Type YANG Module
 {: #iana-error-type-module}
 
-This YANG module mirrors the IANA "rpki-rtr-error" registry ({{IANA-RPKI-ERROR}}.
+This YANG module mirrors the IANA "rpki-rtr-error" registry {{IANA-RPKI-ERROR}}.
 
 > Note to the RFC Editor: "RFC XXXX" in this YANG module must be replaced by RFC number assigned to this document and "RFC ZZZZ" with the RFC number assigned to {{I-D.ietf-sidrops-8210bis}}. Also, Please remove this appendix from the final RFC.
-
 
 ~~~ yang
 module iana-rpki-error {
@@ -2810,13 +2752,12 @@ module iana-rpki-error {
        Values 0-8 are assigned by IANA (RFC 6810 / RFC 8210). Values
        9-13 are assigned by RFC ZZZZ and are not yet
        registered in the IANA registry.
-       
+
        Unassigned and reserved numbers are intentionally omitted.";
   }
 }
 ~~~
 {: sourcecode-markers="true" sourcecode-name="iana-rpki-error@2026-11-25.yang"}
-
 
 # Full Tree of RPKI to Router YANG Module
 {: #rtr-full-tree}
@@ -2981,12 +2922,15 @@ module: ietf-rpki-table
 
 This appendix provides a few non-exhaustive usage examples for the YANG modules defined in this document. The examples use IP addresses, prefixes, and Autonomous System Numbers reserved for documentation purposes ({{RFC5737}}, {{RFC3849}}, and {{RFC5398}}, respectively) and therefore MUST NOT be used in production deployments.
 
+Some long lines in the XML examples are folded as specified in {{RFC8792}}.
+
 ## RTR Session Configuration
 {: #example-rtr-session-config}
 
 The following example shows a minimal configuration for a single RTR session towards a cache server, using a documented IPv4 address as the server address.
 
 ~~~ xml
+========== NOTE: '\\' line wrapping per RFC 8792 ==========
 <routing xmlns="urn:ietf:params:xml:ns:yang:ietf-routing">
   <control-plane-protocols>
     <control-plane-protocol>
@@ -3003,6 +2947,13 @@ The following example shows a minimal configuration for a single RTR session tow
               \Primary RPKI cache\
             \</server-description>
             <reconnect-interval>1</reconnect-interval>
+            <vrp-limit>
+              <max-number>1000000</max-number>
+              <threshold-percentage>90</threshold-percentage>
+              <over-threshold-action>\
+                \ietf-rpki-rtr:alert-only\
+              \</over-threshold-action>
+            </vrp-limit>
             <protocol-data>
               <preferred-protocol-version>\
                 \1\
@@ -3011,13 +2962,6 @@ The following example shows a minimal configuration for a single RTR session tow
               <retry-interval>600</retry-interval>
               <expire-interval>7200</expire-interval>
             </protocol-data>
-            <vrp-limit>
-              <max-number>1000000</max-number>
-              <threshold-percentage>90</threshold-percentage>
-              <over-threshold-action>\
-                \ietf-rpki-rtr:alert-only\
-              \</over-threshold-action>
-            </vrp-limit>
           </session>
         </sessions>
       </rpki-rtr>
