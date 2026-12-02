@@ -5,7 +5,7 @@
 SIDR Operations                                                   Y. Liu
 Internet-Draft                                              China Mobile
 Intended status: Standards Track                                  C. Lin
-Expires: 4 June 2027                                New H3C Technologies
+Expires: 5 June 2027                                New H3C Technologies
                                                                   J. Roy
                                                                      HPE
                                                                  H. Wang
@@ -16,7 +16,7 @@ Expires: 4 June 2027                                New H3C Technologies
                                                          ZTE Corporation
                                                                    D. Ma
                                                                     ZDNS
-                                                         1 December 2026
+                                                         2 December 2026
 
 
    A YANG Data Model for Resource Public Key Infrastructure (RPKI) to
@@ -54,7 +54,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 June 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -98,13 +98,12 @@ Table of Contents
    8.  Security Considerations
    9.  IANA Considerations
      9.1.  YANG Module Registration
-     9.2.  IANA-Maintained YANG Module Maintenance
+     9.2.  IANA-Maintained YANG Modules Maintenance
        9.2.1.  PDU Type YANG Module
        9.2.2.  Error Type YANG Module
-   10. Acknowledgments
-   11. References
-     11.1.  Normative References
-     11.2.  Informative References
+   10. References
+     10.1.  Normative References
+     10.2.  Informative References
    Appendix A.  IANA-Maintained PDU Type YANG Module
    Appendix B.  IANA-Maintained Error Type YANG Module
    Appendix C.  Full Tree of RPKI to Router YANG Module
@@ -113,6 +112,7 @@ Table of Contents
      E.1.  RTR Session Configuration
      E.2.  VRP Table State
      E.3.  ASPA Table State
+   Acknowledgments
    Contributors
    Authors' Addresses
 
@@ -184,11 +184,11 @@ Table of Contents
    hash value used in the Canonical Cache Representation (CCR) content
    [I-D.ietf-sidrops-rpki-ccr].  It includes:
 
-   *  Validated ROA Payload (VRP) records.
+   *  Validated ROA Payload (VRP) records,
 
-   *  Router Key records.
+   *  Router Key records,
 
-   *  ASPA records.
+   *  ASPA records, and
 
    *  CCR state hash, which is optional and is used to verify the
       integrity and consistency of RPKI data originating from the RPKI
@@ -2345,12 +2345,9 @@ Table of Contents
    accessed via YANG-based management protocols, such as Network
    Configuration Protocol (NETCONF) [RFC6241] and RESTCONF [RFC8040].
    These YANG-based management protocols (1) have to use a secure
-   transport layer (e.g., Secure Shell (SSH) [RFC4252], TLS [RFC9846],
-   and QUIC [RFC9000]) and (2) have to use mutual authentication.
-
-   The "ietf-rpki-rtr" module supports MD5 to accommodate the installed
-   router base.  MD5 suffers from the security weaknesses discussed in
-   Section 2 of [RFC6151] and Section 2.1 of [RFC6952].
+   transport layer (e.g., Secure Shell (SSH) [RFC4253], TLS [RFC9846],
+   and QUIC [RFC9000]) and (2) have to use mutual authentication (e.g.,
+   for SSH, the SSH Authentication Protocol [RFC4252]).
 
    The Network Configuration Access Control Model (NACM) [RFC8341]
    provides the means to restrict access for particular NETCONF or
@@ -2515,6 +2512,10 @@ Table of Contents
    grouping' [RFC9644] and key chains [RFC8177].  Refer to the Security
    Considerations of [RFC9644] and [RFC8177].
 
+   The "ietf-rpki-rtr" module supports MD5 to accommodate the installed
+   router base.  MD5 suffers from the security weaknesses discussed in
+   Section 2 of [RFC6151] and Section 2.1 of [RFC6952].
+
 9.  IANA Considerations
 
 9.1.  YANG Module Registration
@@ -2566,14 +2567,14 @@ Table of Contents
       Prefix: rpki-error
       Reference: RFC XXXX
 
-9.2.  IANA-Maintained YANG Module Maintenance
+9.2.  IANA-Maintained YANG Modules Maintenance
 
 9.2.1.  PDU Type YANG Module
 
    This document defines the initial version of the IANA-maintained
    "iana-rpki-pdu" YANG module.  The most recent version of the YANG
    module is available from the "YANG Parameters" registry group
-   ([IANA-YANG-PARAMETERS]).
+   [IANA-YANG-PARAMETERS].
 
    IANA is requested to add this note to the "iana-rpki-pdu" entry in
    the "YANG Module Names" registry:
@@ -2628,19 +2629,9 @@ Table of Contents
 
    *  "description": Replicates the description from the registry.
 
-10.  Acknowledgments
+10.  References
 
-   The authors would like to thank Job Snijders, Santosh Kolenchery,
-   Ebben Xavier Aries, Tapasee Ratna Goutam, and Haiyang Zhang for their
-   review and discussion of this document.
-
-   Thanks to Per Andersson for the Yangdoctors Early review.
-
-   Thanks to Mohamed Boucadair for the AD review.
-
-11.  References
-
-11.1.  Normative References
+10.1.  Normative References
 
    [I-D.ietf-sidrops-8210bis]
               Bush, R., Austein, R., and T. Harrison, "The Resource
@@ -2744,7 +2735,7 @@ Table of Contents
               DOI 10.17487/RFC9911, December 2025,
               <https://www.rfc-editor.org/info/rfc9911>.
 
-11.2.  Informative References
+10.2.  Informative References
 
    [IANA-YANG-PARAMETERS]
               IANA, "YANG Parameters Registry Group", 2026,
@@ -2758,6 +2749,10 @@ Table of Contents
    [RFC4252]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
               Authentication Protocol", RFC 4252, DOI 10.17487/RFC4252,
               January 2006, <https://www.rfc-editor.org/rfc/rfc4252>.
+
+   [RFC4253]  Ylonen, T. and C. Lonvick, Ed., "The Secure Shell (SSH)
+              Transport Layer Protocol", RFC 4253, DOI 10.17487/RFC4253,
+              January 2006, <https://www.rfc-editor.org/rfc/rfc4253>.
 
    [RFC5398]  Huston, G., "Autonomous System (AS) Number Reservation for
               Documentation Use", RFC 5398, DOI 10.17487/RFC5398,
@@ -3239,7 +3234,7 @@ Appendix E.  Usage Examples
    deployments.
 
    Some long lines in the XML examples are folded as specified in
-   [RFC8792].
+   Section 8 of [RFC8792].
 
 E.1.  RTR Session Configuration
 
@@ -3248,6 +3243,7 @@ E.1.  RTR Session Configuration
    the server address.
 
    ========== NOTE: '\\' line wrapping per RFC 8792 ==========
+
    <routing xmlns="urn:ietf:params:xml:ns:yang:ietf-routing">
      <control-plane-protocols>
        <control-plane-protocol>
@@ -3360,6 +3356,16 @@ E.3.  ASPA Table State
        </aspa-table>
      </aspa-tables>
    </data>
+
+Acknowledgments
+
+   The authors would like to thank Job Snijders, Santosh Kolenchery,
+   Ebben Xavier Aries, Tapasee Ratna Goutam, and Haiyang Zhang for their
+   review and discussion of this document.
+
+   Thanks to Per Andersson for the Yangdoctors Early review.
+
+   Thanks to Mohamed Boucadair for the AD review.
 
 Contributors
 
