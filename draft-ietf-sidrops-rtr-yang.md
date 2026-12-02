@@ -3,7 +3,7 @@ title: "A YANG Data Model for Resource Public Key Infrastructure (RPKI) to Route
 abbrev: "YANG Data Model for RTR"
 category: std
 
-docname: draft-ietf-sidrops-rtr-yang-15
+docname: draft-ietf-sidrops-rtr-yang-latest
 submissiontype: IETF
 number:
 date:
@@ -1329,12 +1329,13 @@ module ietf-rpki-rtr {
             }
             leaf hold-interval {
               type uint32;
+              must ". >= 2 * ../refresh-interval";
               units "seconds";
               description
                 "Maximum number of seconds to wait without receiving
                  any RTR PDUs from the cache server before tearing
                  down the RTR session. Any incoming PDU resets this
-                 timer. The hold-interval value MUST be at least
+                 timer. The hold-interval value must be at least
                  twice the configured refresh-interval. If not
                  configured, implementations should choose a value
                  that is at least twice the configured
