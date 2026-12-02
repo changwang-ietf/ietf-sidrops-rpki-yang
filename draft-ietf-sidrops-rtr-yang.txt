@@ -1311,12 +1311,13 @@ Table of Contents
                }
                leaf hold-interval {
                  type uint32;
+                 must ". >= 2 * ../refresh-interval";
                  units "seconds";
                  description
                    "Maximum number of seconds to wait without receiving
                     any RTR PDUs from the cache server before tearing
                     down the RTR session. Any incoming PDU resets this
-                    timer. The hold-interval value MUST be at least
+                    timer. The hold-interval value must be at least
                     twice the configured refresh-interval. If not
                     configured, implementations should choose a value
                     that is at least twice the configured
@@ -1956,7 +1957,6 @@ Table of Contents
                           Representation (CCR)";
            }
            container ipv4 {
-             config false;
              description
                "Container for IPv4 Validated ROA Payloads table.";
              container vrps {
@@ -1983,7 +1983,7 @@ Table of Contents
                       prefix-length range '[prefix-length .. max-len]'
                       used for origin validation.
 
-                      This value MUST be greater than or equal to the
+                      This value must be greater than or equal to the
                       length of the 'prefix' leaf in the same 'vrp'
                       list entry.";
                  }
@@ -2009,11 +2009,9 @@ Table of Contents
              uses vrp-record-counters;
            }
            container ipv6 {
-             config false;
              description
                "Container for IPv6 Validated ROA Payloads table.";
              container vrps {
-               config false;
                description
                  "IPv6 Validated ROA Payloads received from the RPKI
                   cache server.";
@@ -2096,7 +2094,6 @@ Table of Contents
                           Representation (CCR)";
            }
            container router-keys {
-             config false;
              description
                "Router Keys received from the RPKI cache server.";
              list router-key {
@@ -2506,7 +2503,7 @@ Table of Contents
 
    There are no particularly sensitive RPC or action operations.
 
-   This YANG modules use groupings from other YANG modules that define
+   These YANG modules use groupings from other YANG modules that define
    nodes that may be considered sensitive or vulnerable in network
    environments; the 'authentication' choice reuses 'ssh-client-
    grouping' [RFC9644] and key chains [RFC8177].  Refer to the Security
@@ -2604,7 +2601,7 @@ Table of Contents
    This document defines the initial version of the IANA-maintained
    "iana-rpki-error" YANG module.  The most recent version of the YANG
    module is available from the "YANG Parameters" registry group
-   ([IANA-YANG-PARAMETERS]).
+   [IANA-YANG-PARAMETERS].
 
    IANA is requested to add this note to the "iana-rpki-error" entry in
    the "YANG Module Names" registry:
@@ -2731,8 +2728,8 @@ Table of Contents
               Servers", RFC 9644, DOI 10.17487/RFC9644, October 2024,
               <https://www.rfc-editor.org/rfc/rfc9644>.
 
-   [RFC9911]  Schowalder, J., Ed., "Common YANG Data Types", RFC 9911,
-              DOI 10.17487/RFC9911, December 2025,
+   [RFC9911]  Schoenwaelder, J., Ed., "Common YANG Data Types",
+              RFC 9911, DOI 10.17487/RFC9911, December 2025,
               <https://www.rfc-editor.org/info/rfc9911>.
 
 10.2.  Informative References

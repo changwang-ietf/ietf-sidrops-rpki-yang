@@ -2635,12 +2635,13 @@ module ietf-rpki-rtr {
             }
             leaf hold-interval {
               type uint32;
+              must ". &gt;= 2 * ../refresh-interval";
               units "seconds";
               description
                 "Maximum number of seconds to wait without receiving
                  any RTR PDUs from the cache server before tearing
                  down the RTR session. Any incoming PDU resets this
-                 timer. The hold-interval value MUST be at least
+                 timer. The hold-interval value must be at least
                  twice the configured refresh-interval. If not
                  configured, implementations should choose a value
                  that is at least twice the configured
@@ -3356,7 +3357,6 @@ module ietf-rpki-table {
                        Representation (CCR)";
         }
         container ipv4 {
-          config false;
           description
             "Container for IPv4 Validated ROA Payloads table.";
           container vrps {
@@ -3383,7 +3383,7 @@ module ietf-rpki-table {
                    prefix-length range '[prefix-length .. max-len]'
                    used for origin validation.
 
-                   This value MUST be greater than or equal to the
+                   This value must be greater than or equal to the
                    length of the 'prefix' leaf in the same 'vrp'
                    list entry.";
               }
@@ -3409,11 +3409,9 @@ module ietf-rpki-table {
           uses vrp-record-counters;
         }
         container ipv6 {
-          config false;
           description
             "Container for IPv6 Validated ROA Payloads table.";
           container vrps {
-            config false;
             description
               "IPv6 Validated ROA Payloads received from the RPKI
                cache server.";
@@ -3496,7 +3494,6 @@ module ietf-rpki-table {
                        Representation (CCR)";
         }
         container router-keys {
-          config false;
           description
             "Router Keys received from the RPKI cache server.";
           list router-key {
@@ -3888,7 +3885,7 @@ module ietf-rpki-table {
 </pre><a href="#section-8-47" class="pilcrow">¶</a>
 </div>
 <p id="section-8-48">There are no particularly sensitive RPC or action operations.<a href="#section-8-48" class="pilcrow">¶</a></p>
-<p id="section-8-49">This YANG modules use groupings from other YANG modules that define nodes that may be considered sensitive or vulnerable in network environments; the 'authentication' choice reuses 'ssh-client-grouping' <span>[<a href="#RFC9644" class="cite xref">RFC9644</a>]</span> and key chains <span>[<a href="#RFC8177" class="cite xref">RFC8177</a>]</span>. Refer to the Security Considerations of <span>[<a href="#RFC9644" class="cite xref">RFC9644</a>]</span> and <span>[<a href="#RFC8177" class="cite xref">RFC8177</a>]</span>.<a href="#section-8-49" class="pilcrow">¶</a></p>
+<p id="section-8-49">These YANG modules use groupings from other YANG modules that define nodes that may be considered sensitive or vulnerable in network environments; the 'authentication' choice reuses 'ssh-client-grouping' <span>[<a href="#RFC9644" class="cite xref">RFC9644</a>]</span> and key chains <span>[<a href="#RFC8177" class="cite xref">RFC8177</a>]</span>. Refer to the Security Considerations of <span>[<a href="#RFC9644" class="cite xref">RFC9644</a>]</span> and <span>[<a href="#RFC8177" class="cite xref">RFC8177</a>]</span>.<a href="#section-8-49" class="pilcrow">¶</a></p>
 <p id="section-8-50">The "ietf-rpki-rtr" module supports MD5 to accommodate the installed router base. MD5 suffers from the security weaknesses discussed in <span><a href="https://rfc-editor.org/rfc/rfc6151#section-2" class="relref">Section 2</a> of [<a href="#RFC6151" class="cite xref">RFC6151</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc6952#section-2.1" class="relref">Section 2.1</a> of [<a href="#RFC6952" class="cite xref">RFC6952</a>]</span>.<a href="#section-8-50" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -3993,7 +3990,7 @@ module. They must instead be added to the "rpki-rtr-pdu"
           <h4 id="name-error-type-yang-module">
 <a href="#section-9.2.2" class="section-number selfRef">9.2.2. </a><a href="#name-error-type-yang-module" class="section-name selfRef">Error Type YANG Module</a>
           </h4>
-<p id="section-9.2.2-1">This document defines the initial version of the IANA-maintained "iana-rpki-error" YANG module. The most recent version of the YANG module is available from the "YANG Parameters" registry group (<span>[<a href="#IANA-YANG-PARAMETERS" class="cite xref">IANA-YANG-PARAMETERS</a>]</span>).<a href="#section-9.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-9.2.2-1">This document defines the initial version of the IANA-maintained "iana-rpki-error" YANG module. The most recent version of the YANG module is available from the "YANG Parameters" registry group <span>[<a href="#IANA-YANG-PARAMETERS" class="cite xref">IANA-YANG-PARAMETERS</a>]</span>.<a href="#section-9.2.2-1" class="pilcrow">¶</a></p>
 <p id="section-9.2.2-2">IANA is requested to add this note to the "iana-rpki-error" entry in the "YANG Module Names" registry:<a href="#section-9.2.2-2" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-9.2.2-3.1">
@@ -4116,7 +4113,7 @@ registry.<a href="#section-9.2.2-3.1.1" class="pilcrow">¶</a></p>
 <dd class="break"></dd>
 <dt id="RFC9911">[RFC9911]</dt>
       <dd>
-<span class="refAuthor">Schowalder, J., Ed.</span>, <span class="refTitle">"Common YANG Data Types"</span>, <span class="seriesInfo">RFC 9911</span>, <span class="seriesInfo">DOI 10.17487/RFC9911</span>, <time datetime="2025-12" class="refDate">December 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9911">https://www.rfc-editor.org/info/rfc9911</a>&gt;</span>. </dd>
+<span class="refAuthor">Schoenwaelder, J., Ed.</span>, <span class="refTitle">"Common YANG Data Types"</span>, <span class="seriesInfo">RFC 9911</span>, <span class="seriesInfo">DOI 10.17487/RFC9911</span>, <time datetime="2025-12" class="refDate">December 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9911">https://www.rfc-editor.org/info/rfc9911</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
