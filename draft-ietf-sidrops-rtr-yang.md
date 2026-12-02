@@ -1965,7 +1965,6 @@ module ietf-rpki-table {
                        Representation (CCR)";
         }
         container ipv4 {
-          config false;
           description
             "Container for IPv4 Validated ROA Payloads table.";
           container vrps {
@@ -1992,7 +1991,7 @@ module ietf-rpki-table {
                    prefix-length range '[prefix-length .. max-len]'
                    used for origin validation.
 
-                   This value MUST be greater than or equal to the
+                   This value must be greater than or equal to the
                    length of the 'prefix' leaf in the same 'vrp'
                    list entry.";
               }
@@ -2018,11 +2017,9 @@ module ietf-rpki-table {
           uses vrp-record-counters;
         }
         container ipv6 {
-          config false;
           description
             "Container for IPv6 Validated ROA Payloads table.";
           container vrps {
-            config false;
             description
               "IPv6 Validated ROA Payloads received from the RPKI
                cache server.";
@@ -2105,7 +2102,6 @@ module ietf-rpki-table {
                        Representation (CCR)";
         }
         container router-keys {
-          config false;
           description
             "Router Keys received from the RPKI cache server.";
           list router-key {
