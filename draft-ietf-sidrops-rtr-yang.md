@@ -912,7 +912,6 @@ module ietf-rpki-rtr {
              identified by the 'server-address' key.";
           leaf server-address {
             type inet:ip-address;
-            mandatory true;
             description
               "The IP address of the RPKI cache server resembling
                a session.";
