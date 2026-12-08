@@ -5,7 +5,7 @@
 SIDR Operations                                                   Y. Liu
 Internet-Draft                                              China Mobile
 Intended status: Standards Track                                  C. Lin
-Expires: 5 June 2027                                New H3C Technologies
+Expires: 11 June 2027                               New H3C Technologies
                                                                   J. Roy
                                                                      HPE
                                                                  H. Wang
@@ -16,7 +16,7 @@ Expires: 5 June 2027                                New H3C Technologies
                                                          ZTE Corporation
                                                                    D. Ma
                                                                     ZDNS
-                                                         2 December 2026
+                                                         8 December 2026
 
 
    A YANG Data Model for Resource Public Key Infrastructure (RPKI) to
@@ -54,7 +54,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -894,7 +894,6 @@ Table of Contents
                 identified by the 'server-address' key.";
              leaf server-address {
                type inet:ip-address;
-               mandatory true;
                description
                  "The IP address of the RPKI cache server resembling
                   a session.";
