@@ -1328,7 +1328,11 @@ module ietf-rpki-rtr {
             }
             leaf hold-interval {
               type uint32;
-              must ". >= 2 * ../refresh-interval";
+              must ". >= 2 * ../refresh-interval" {
+               error-message
+                 "The hold-interval must be at least twice
+                  the refresh-interval.";
+              }
               units "seconds";
               description
                 "Maximum number of seconds to wait without receiving
