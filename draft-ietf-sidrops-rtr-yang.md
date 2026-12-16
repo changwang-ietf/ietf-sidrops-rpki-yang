@@ -201,7 +201,7 @@ This document specifies a YANG data model for managing Resource Public Key Infra
 
 {{I-D.ietf-sidrops-8210bis}} describes version 2 of the RTR protocol, which adds a new Autonomous System Provider Authorization (ASPA) PDU type.
 
-This document defines a YANG {{RFC7950}} data model for managing RTR protocol ({{RFC6810}}, {{RFC8210}}, and {{I-D.ietf-sidrops-8210bis}}).
+This document defines a YANG {{RFC7950}} data model for managing the RTR protocol ({{RFC6810}}, {{RFC8210}}, and {{I-D.ietf-sidrops-8210bis}}).
 
 # Terminology and Notation Conventions
 {: #terminology-and-notation-conventions}
@@ -219,6 +219,7 @@ The following terms are defined in {{RFC7950}} and are not redefined here:
 - augment
 - data model
 - data node
+- feature
 - module
 - namespace
 
@@ -232,13 +233,13 @@ Tree diagrams used in this document follow the notation defined in {{RFC8340}}.
 
 This document defines two IETF YANG modules: "ietf-rpki-rtr" ({{rpki-to-router-yang-module}}) and "ietf-rpki-table" ({{rpki-table-yang-module}}). The document also creates two IANA-maintained YANG modules: "iana-rpki-pdu" ({{iana-pdu-type-module}}) and "iana-rpki-error" ({{iana-error-type-module}}).
 
-The "ietf-rpki-rtr" YANG module provides the methods for managing RTR protocol. It includes:
+The "ietf-rpki-rtr" YANG module provides the methods for managing the RTR protocol. It includes:
 
 - Connectivity parameters such as RPKI cache server IP address and destination port number.
 - Session parameters such as refresh interval, retry interval, expire interval, and hold interval.
 - Session status and statistics such as session ID, serial number, and number of received and transmitted messages.
 
-The "ietf-rpki-table" YANG module provides the methods for managing records of RTR protocol and the corresponding state hash, which is a hash value used in the Canonical Cache Representation (CCR) content {{I-D.ietf-sidrops-rpki-ccr}}. It includes:
+The "ietf-rpki-table" YANG module provides the methods for managing records of the RTR protocol and the corresponding state hash, which is a hash value used in the Canonical Cache Representation (CCR) content {{I-D.ietf-sidrops-rpki-ccr}}. It includes:
 
 - Validated ROA Payload (VRP) records,
 - Router Key records,
@@ -345,10 +346,10 @@ The data nodes for the list 'session' are described as follows:
 : Indicates the port number that the server listens on.
 
 'local-address':
-: Indicates the source IP address used when initiating a RTR session connection locally.
+: Indicates the source IP address used when initiating an RTR session connection locally.
 
 'local-port':
-: Indicates the source port number used when initiating a RTR session connection locally.
+: Indicates the source port number used when initiating an RTR session connection locally.
 
 'enabled':
 : Indicates the management switch (true/false) for the RTR session.
