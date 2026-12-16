@@ -2042,7 +2042,7 @@ module ietf-rpki-table {
                    prefix-length range '[prefix-length .. max-len]'
                    used for origin validation.
 
-                   This value MUST be greater than or equal to the
+                   This value must be greater than or equal to the
                    length of the 'prefix' leaf in the same 'vrp'
                    list entry.";
               }
