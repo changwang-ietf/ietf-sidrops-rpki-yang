@@ -2925,7 +2925,8 @@ The following example shows a minimal configuration for a single RTR session tow
 ~~~ xml
 ========== NOTE: '\\' line wrapping per RFC 8792 ==========
 
-<routing xmlns="urn:ietf:params:xml:ns:yang:ietf-routing">
+<routing xmlns="urn:ietf:params:xml:ns:yang:ietf-routing"
+         xmlns:rpki-rtr="urn:ietf:params:xml:ns:yang:ietf-rpki-rtr">
   <control-plane-protocols>
     <control-plane-protocol>
       <type>ietf-rpki-rtr:rpki-rtr</type>
