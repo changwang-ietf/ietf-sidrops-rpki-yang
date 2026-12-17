@@ -2993,8 +2993,8 @@ The following example shows a JSON snippet of the state data for a table of vali
             ]
           },
           "total-records": 2,
-          "records-added": 5,
-          "records-deleted": 3,
+          "records-added": "5",
+          "records-deleted": "3",
           "discontinuity-time": "2026-06-01T00:00:00Z"
         },
         "ipv6": {
@@ -3009,8 +3009,8 @@ The following example shows a JSON snippet of the state data for a table of vali
             ]
           },
           "total-records": 1,
-          "records-added": 1,
-          "records-deleted": 0,
+          "records-added": "1",
+          "records-deleted": "0",
           "discontinuity-time": "2026-06-01T00:00:00Z"
         }
       }
