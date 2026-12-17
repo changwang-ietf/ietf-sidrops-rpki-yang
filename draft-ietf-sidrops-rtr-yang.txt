@@ -127,8 +127,8 @@ Table of Contents
    which adds a new Autonomous System Provider Authorization (ASPA) PDU
    type.
 
-   This document defines a YANG [RFC7950] data model for managing RTR
-   protocol ([RFC6810], [RFC8210], and [I-D.ietf-sidrops-8210bis]).
+   This document defines a YANG [RFC7950] data model for managing the
+   RTR protocol ([RFC6810], [RFC8210], and [I-D.ietf-sidrops-8210bis]).
 
 2.  Terminology and Notation Conventions
 
@@ -151,6 +151,8 @@ Table of Contents
 
    *  data node
 
+   *  feature
+
    *  module
 
    *  namespace
@@ -167,8 +169,8 @@ Table of Contents
    creates two IANA-maintained YANG modules: "iana-rpki-pdu"
    (Appendix A) and "iana-rpki-error" (Appendix B).
 
-   The "ietf-rpki-rtr" YANG module provides the methods for managing RTR
-   protocol.  It includes:
+   The "ietf-rpki-rtr" YANG module provides the methods for managing the
+   RTR protocol.  It includes:
 
    *  Connectivity parameters such as RPKI cache server IP address and
       destination port number.
@@ -180,9 +182,9 @@ Table of Contents
       and number of received and transmitted messages.
 
    The "ietf-rpki-table" YANG module provides the methods for managing
-   records of RTR protocol and the corresponding state hash, which is a
-   hash value used in the Canonical Cache Representation (CCR) content
-   [I-D.ietf-sidrops-rpki-ccr].  It includes:
+   records of the RTR protocol and the corresponding state hash, which
+   is a hash value used in the Canonical Cache Representation (CCR)
+   content [I-D.ietf-sidrops-rpki-ccr].  It includes:
 
    *  Validated ROA Payload (VRP) records,
 
@@ -311,10 +313,10 @@ Table of Contents
    'server-port':  Indicates the port number that the server listens on.
 
    'local-address':  Indicates the source IP address used when
-      initiating a RTR session connection locally.
+      initiating an RTR session connection locally.
 
    'local-port':  Indicates the source port number used when initiating
-      a RTR session connection locally.
+      an RTR session connection locally.
 
    'enabled':  Indicates the management switch (true/false) for the RTR
       session.
