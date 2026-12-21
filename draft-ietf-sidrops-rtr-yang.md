@@ -2502,6 +2502,10 @@ IANA is requested to add this note to the "iana-rpki-pdu" entry in the "YANG Mod
 > module. They must instead be added to the "rpki-rtr-pdu"
 >  registry.
 
+IANA is requested to add this note to the "rpki-rtr-pdu" registry:
+
+> When this registry is modified, the YANG module "iana-rpki-pdu" <https://www.iana.org/assignments/iana-rpki-pdu> must be updated as defined in RFC XXXX.
+
 When a value is added to the "rpki-rtr-pdu" registry, a new "enum" statement must be added to the "iana-rpki-pdu" YANG module. The "enum" statement, and the substatements thereof, should be defined as follows:
 
 - "enum": Replicates the description from the registry in lowercase with all spaces replaced with '-'.
@@ -2519,6 +2523,10 @@ IANA is requested to add this note to the "iana-rpki-error" entry in the "YANG M
 > New values must not be directly added to the "iana-rpki-error" YANG
 > module. They must instead be added to the "rpki-rtr-error"
 > registry.
+
+IANA is requested to add this note to the "rpki-rtr-error" registry:
+
+> When this registry is modified, the YANG module "iana-rpki-error" <https://www.iana.org/assignments/iana-rpki-error> must be updated as defined in RFC XXXX.
 
 When a value is added to the "rpki-rtr-error" registry, a new "enum" statement must be added to the "iana-rpki-error" YANG module. The "enum" statement, and the substatements thereof, should be defined as follows:
 
