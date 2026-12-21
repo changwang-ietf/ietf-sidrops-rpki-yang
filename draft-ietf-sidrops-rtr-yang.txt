@@ -5,7 +5,7 @@
 SIDR Operations                                                   Y. Liu
 Internet-Draft                                              China Mobile
 Intended status: Standards Track                                  C. Lin
-Expires: 21 June 2027                               New H3C Technologies
+Expires: 24 June 2027                               New H3C Technologies
                                                                   J. Roy
                                                                      HPE
                                                                  H. Wang
@@ -16,7 +16,7 @@ Expires: 21 June 2027                               New H3C Technologies
                                                          ZTE Corporation
                                                                    D. Ma
                                                                     ZDNS
-                                                        18 December 2026
+                                                        21 December 2026
 
 
    A YANG Data Model for Resource Public Key Infrastructure (RPKI) to
@@ -54,7 +54,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 21 June 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
@@ -240,8 +240,8 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
-                +--rw server-name              string
+             +--rw session* [server-id]
+                +--rw server-id              string
                 +--rw server-address?          union
                 +--rw server-port?             inet:port-number
                 +--rw local-address?           union
@@ -286,8 +286,8 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
-                +--rw server-name              string
+             +--rw session* [server-id]
+                +--rw server-id              string
                 +--rw server-address?          union
                 +--rw server-port?             inet:port-number
                 +--rw local-address?           union
@@ -310,8 +310,8 @@ Table of Contents
 
    The data nodes for the list 'session' are described as follows:
 
-   'server-name':  Indicates the name that identifies the RPKI cache
-      server for this session.
+   'server-id':  Indicates an identifier that uniquely identifies the
+      RPKI cache server for this session.
 
    'server-address':  Indicates either the IP address or the domain name
       of the RPKI cache server.
@@ -347,7 +347,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--rw authentication
                 |  +--rw (option)?
@@ -394,7 +394,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--rw authentication
                 |  ...
@@ -428,7 +428,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--rw protocol-data
                 |  +--rw preferred-protocol-version?   uint8
@@ -451,7 +451,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 +--ro session-state?           enumeration
                 +--ro statistics
                 |  ...
@@ -478,7 +478,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--ro statistics
                 |  +--ro total-vrp-records?  yang:zero-based-counter64
@@ -511,7 +511,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--ro statistics
                 |  ...
@@ -554,7 +554,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--ro statistics
                 |  ...
@@ -585,7 +585,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--ro statistics
                 |  ...
@@ -612,7 +612,7 @@ Table of Contents
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
+             +--rw session* [server-id]
                 ...
                 +--ro statistics
                 |  ...
@@ -896,15 +896,15 @@ Table of Contents
            description
              "Parameters of RPKI sessions to cache servers.";
            list session {
-             key "server-name";
+             key "server-id";
              description
                "Each entry contains parameters for an RPKI session
-                identified by the 'server-name' key.";
-             leaf server-name {
+                identified by the 'server-id' key.";
+             leaf server-id {
                type string;
                description
-                 "A name identifying the RPKI cache server for this
-                  session.";
+                 "An identifier that uniquely identifies the RPKI cache
+                  server for this session.";
              }
              leaf server-address {
                type union {
@@ -3115,8 +3115,8 @@ Appendix C.  Full Tree of RPKI to Router YANG Module
                /rt:control-plane-protocol:
        +--rw rpki-rtr
           +--rw sessions
-             +--rw session* [server-name]
-                +--rw server-name              string
+             +--rw session* [server-id]
+                +--rw server-id              string
                 +--rw server-address?          union
                 +--rw server-port?             inet:port-number
                 +--rw local-address?           union
@@ -3290,7 +3290,7 @@ E.1.  RTR Session Configuration
          <rpki-rtr xmlns="urn:ietf:params:xml:ns:yang:ietf-rpki-rtr">
            <sessions>
              <session>
-               <server-name>primary-cache</server-name>
+               <server-id>primary-cache</server-id>
                <server-address>192.0.2.1</server-address>
                <server-port>323</server-port>
                <enabled>true</enabled>
