@@ -233,7 +233,7 @@ Tree diagrams used in this document follow the notation defined in {{RFC8340}}.
 
 This document defines two IETF YANG modules: "ietf-rpki-rtr" ({{rpki-to-router-yang-module}}) and "ietf-rpki-table" ({{rpki-table-yang-module}}). The document also creates two IANA-maintained YANG modules: "iana-rpki-pdu" ({{iana-pdu-type-module}}) and "iana-rpki-error" ({{iana-error-type-module}}).
 
-The "ietf-rpki-rtr" and "ietf-rpki-table" YANG modules augment the core routing YANG module "ietf-routing" defined in {{RFC8349}}. Detailed descriptions of the augmentations are provided in {{overall-structure}} and {{overall-structure-1}}, respectively.
+The "ietf-rpki-rtr" and "ietf-rpki-table" YANG modules augment the core routing YANG module "ietf-routing" defined in {{RFC8349}}. Detailed descriptions of the augmentations are provided in Sections {{<overall-structure}} and {{<overall-structure-1}}, respectively.
 
 The "ietf-rpki-rtr" YANG module provides the methods for managing the RTR protocol. It includes:
 
@@ -327,7 +327,7 @@ module: ietf-rpki-rtr
 The data nodes for the list 'session' are described as follows:
 
 'server-key':
-: Indicates the key used to identify this RPKI-RTR session in the
+: Indicates the key used to identify an RTR session in the
   list. By default, this references the server IP address.
 
 'server-address':
@@ -359,7 +359,7 @@ The data nodes for the list 'session' are described as follows:
 : Indicates whether connection authentication is administratively enabled for the RTR session.
 
 'authentication':
-: Indicates the information of connection authentication for the RTR session, as shown in {{fig-rtr-sess-auth-tree}}.
+: Indicates the connection authentication parameters for the RTR session, as shown in {{fig-rtr-sess-auth-tree}}.
 
 ~~~ ascii-art
 module: ietf-rpki-rtr
@@ -2285,19 +2285,18 @@ According to {{RFC7942}}, "this will allow reviewers and working groups to assig
 
 The 'server-key' leaf serves solely as the identifier (list key) of a session and carries no protocol semantics. By default it references the 'server-address' leaf, so the default keying behavior is unchanged from a model keyed directly by the server address. Decoupling the key in this way allows implementations that need to identify a session by other means, e.g., a domain name (allowed by {{Section 11 of RFC8210}}) or an address together with a port number, to apply their own local keying strategy (for example, through device-local extensions or a server-supplied name), without disturbing other parts of the model that depend on 'server-address'.
 
-The 'server-address' leaf and 'server-port' together describe a connection to a cache server. The 'local-address' and 'server-address' leaves configure the two endpoints of a single TCP connection to the RPKI cache server. Because that connection can be established only between endpoints of the same address family, these two values should belong to the same address family (both IPv4 or both IPv6), and implementations should verify the family match when a session is configured and when the connection is (re)established.
-
+The 'server-address' and 'server-port' leafs together describe a connection to a cache server. The 'local-address' and 'server-address' leafs configure the two endpoints of a single TCP connection to an RPKI cache server. Because that connection can be established only between endpoints of the same address family, these two addresses should belong to the same address family (both IPv4 or both IPv6), and implementations should verify the address family match when a session is configured and when the connection is (re)established.
 If a session's 'local-address' and 'server-address' belong to different address families, the connection cannot be established. Such a mismatch should be treated as an anomaly: the implementation should log the condition (and raise an alarm where supported) and should not treat the session as operational until the configuration is corrected.
 
-The 'max-number', 'threshold-percentage', and 'over-threshold-action' leaves (within 'vrp-limit' and 'aspa-limit') control how a session reacts to an excessive number of received records. When 'over-threshold-action' is set to 'alert-only', the implementation should generate an alert once the record count reaches the configured threshold, while still accepting records and keeping the session operational; unlike 'discard', 'reconnect', and 'idle-forever', no records are dropped and the session is not torn down. Operators are expected to configure the threshold and the desired action per session and per record type, and to consume the resulting alerts through whatever logging, alarm, or notification facility the implementation provides, since this document does not standardize the alert transport, format, or severity.
+The 'max-number', 'threshold-percentage', and 'over-threshold-action' leafs (within 'vrp-limit' and 'aspa-limit') control how a session reacts to an excessive number of received records. When 'over-threshold-action' is set to 'alert-only', the implementation should generate an alert once the record count reaches the configured threshold, while still accepting records and keeping the session operational; unlike 'discard', 'reconnect', and 'idle-forever', no records are dropped and the session is not torn down. Operators are expected to configure the threshold and the desired action per session and per record type, and to consume the resulting alerts through whatever logging, alarm, or notification facility the implementation provides, since this document does not standardize the alert transport, format, or severity.
 
 The 'reconnect-interval' leaf controls the behavior of implementations when a session is disconnected due to threshold overflow (when 'over-threshold-action' is set to 'reconnect') or other implementation-specific reasons. This is an implementation timer, not an RTR protocol timer, and is independent of the 'retry-interval' leaf in the 'protocol-data' container. When this timer expires, the implementation should attempt to re-establish the session. If the timer is not configured, implementations should use their own default value; this document does not standardize a default because reconnection behavior is implementation-specific and may depend on local policy or operational requirements. The 'session-state' leaf should reflect the reconnection state (e.g., 'idle' when disconnected, 'connect' when attempting to reconnect) to allow operators to monitor whether the implementation is attempting to reconnect. Operators can manually restart a disconnected session by modifying the session configuration or by using implementation-specific mechanisms to force a reconnection attempt.
 
 The 'session-state' leaf provides visibility into the RTR session lifecycle and maps to the protocol sequences described in {{Section 8 of RFC8210}}. The 'idle' state indicates the session is down (no transport connection). The 'connect' state indicates the router is establishing the underlying transport session (TCP connection) but the RTR protocol has not yet started. The 'establish' state indicates the transport session is up and the RTR protocol has completed the initial handshake (Reset Query / Cache Response sequence). The 'exchange-incremental' state indicates the router is performing an incremental update (Serial Query / Cache Response sequence) to receive records that have changed since the last synchronization. The 'exchange-full' state indicates the router is performing a full update (Reset Query / Cache Response sequence) to receive all records from the cache server. These states allow operators to monitor the session lifecycle and troubleshoot issues by observing state transitions and their timing.
 
-The state leaves in the 'connection-data' container are intended to help operators correlate the sequence of events on an RTR session and to detect anomalies without having to inspect the wire. The 'last-serial-query' and 'last-reset-query' leaves record when the router last sent Serial Query and Reset Query PDUs, respectively; the 'last-update-sync' and 'last-full-sync' leaves record when the corresponding incremental (serial) and full (reset) synchronizations completed, i.e., when the End of Data PDU terminating such a synchronization was processed; and 'last-eod-received' records the last time any End of Data PDU was received. A synchronization is therefore in progress if the most recent serial or reset query is newer than the most recent sync completion, and is complete when the corresponding sync time (or 'last-eod-received') is up to date.
+The state leaves in the 'connection-data' container are intended to help operators correlate the sequence of events on an RTR session and to detect anomalies without having to inspect the wire. The 'last-serial-query' and 'last-reset-query' leafs record when a router last sent Serial Query and Reset Query PDUs, respectively; the 'last-update-sync' and 'last-full-sync' leafs record when the corresponding incremental (serial) and full (reset) synchronizations completed, i.e., when the End of Data PDU terminating such a synchronization was processed; and 'last-eod-received' records the last time any End of Data PDU was received. A synchronization is, therefore, in progress if the most recent serial or reset query is newer than the most recent sync completion, and is complete when the corresponding sync time (or 'last-eod-received') is up to date.
 
-These timestamps in the 'connection-data' container can be compared against the session timing parameters defined in {{Section 6 of RFC8210}} (and reflected in the 'refresh-interval', 'retry-interval', and 'expire-interval' leaves in the 'protocol-data' container) to detect anomalies. In particular, a session is stale if no new 'last-eod-received' has been observed within the configured 'refresh-interval'; if the data are not refreshed within the 'expire-interval', the protocol requires the router to stop using the cached data, so operators should treat the absence of a successful synchronization within that interval as an anomaly. Repeated connections or session transitions can be detected by watching 'flaps' and 'last-session-up-down'; an increasing flap count together with a recent 'last-connection-error' (and a non-empty 'error-reason') usually indicates a connectivity or configuration problem. 'last-config-change' can be used to correlate such events with recent configuration changes, and 'last-error' with protocol-level errors reported by the cache server.
+These timestamps in the 'connection-data' container can be compared against the session timing parameters defined in {{Section 6 of RFC8210}} (and reflected in the 'refresh-interval', 'retry-interval', and 'expire-interval' leafs in the 'protocol-data' container) to detect anomalies. In particular, a session is stale if no new 'last-eod-received' has been observed within the configured 'refresh-interval'; if the data are not refreshed within the 'expire-interval', the protocol requires the router to stop using the cached data, so operators should treat the absence of a successful synchronization within that interval as an anomaly. Repeated connections or session transitions can be detected by watching 'flaps' and 'last-session-up-down'; an increasing flap count together with a recent 'last-connection-error' (and a non-empty 'error-reason') usually indicates a connectivity or configuration problem. 'last-config-change' can be used to correlate such events with recent configuration changes, and 'last-error' with protocol-level errors reported by the cache server.
 
 # Security Considerations
 {: #security-considerations}
@@ -2320,7 +2319,7 @@ rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:server-address
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:server-port
 
        Points the connection at a non-RTR service: breaks the session or
-       enables a man-in-the-middle if the attacker listens on that port.
+       enables an on-path attack if the attacker listens on that port.
 
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:local-address
 
@@ -2329,8 +2328,8 @@ rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:local-address
 
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:local-port
 
-       A fixed source port weakens TCP anti-spoofing; a used or
-       privileged port prevents the connection (DoS).
+       A fixed source port number weakens TCP anti-spoofing; a used or
+       privileged port nuùber prevents the connection (DoS).
 
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:enabled
 
@@ -2407,11 +2406,11 @@ rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:protocol-data
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:pdu-counters
 
        Reveals RTR protocol activity, which can expose partial or failed
-       synchronizations.
+       synchronizations. Such information may be misused to infer reputation claims against an operator.
 
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:error-pdu-counters
 
-       Reveals which protocol errors occur, which can be used to
+       Reveals which protocol errors occur, which can be used by unauthorized entities to
        calibrate forged PDUs.
 
 rt:routing/rpki-table:vrp-tables/rpki-table:vrp-table
@@ -2422,7 +2421,7 @@ rt:routing/rpki-table:vrp-tables/rpki-table:vrp-table
 
 rt:routing/rpki-table:router-key-tables/rpki-table:router-key-table
 
-       Exposes BGPsec keys and which ASes/routers are BGPsec-enabled.
+       Exposes BGPsec keys and which ASes/routers are BGPsec-enabled. Revealing such information to unauthorized entities may be misused to mount attacks against these routers.
 
 rt:routing/rpki-table:aspa-tables/rpki-table:aspa-table
 
@@ -3119,4 +3118,4 @@ Thanks to Per Andersson for the Yangdoctors Early review.
 
 Thanks to Mohamed Boucadair for the AD review.
 
-Thanks to Italo Busi for the RTGDIR, and Joel Halpern for the GENART IETF Last Call review.
+Thanks to Italo Busi for the RTGDIR review and Joel Halpern for the GENART review.
