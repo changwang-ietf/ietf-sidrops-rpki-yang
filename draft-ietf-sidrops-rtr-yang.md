@@ -2227,8 +2227,8 @@ According to {{RFC7942}}, "this will allow reviewers and working groups to assig
 {: #juniper-networks-hpe}
 
 - Organization: Juniper Networks (HPE).
-- Implementation: The following leaves/parameters in description are implemented.
-- Description: YANG model leaves that are supported:
+- Implementation: The following leafs/parameters in description are implemented.
+- Description: YANG model leafs that are supported:
   - ietf-rpki-rtr.yang
 
     ~~~ ascii-art
@@ -2270,7 +2270,7 @@ According to {{RFC7942}}, "this will allow reviewers and working groups to assig
 {: #new-h3c-technologies}
 
 - Organization: New H3C Technologies.
-- Implementation: The following leaves/parameters in description are implemented.
+- Implementation: The following leafs/parameters in description are implemented.
 - Description: "ietf-rpki-rtr" and "ietf-rpki-table" YANG modules have been implemented in New H3C Products.
 - Maturity Level: Ready-for-deployment
 - Coverage: All data nodes of "ietf-rpki-rtr" and "ietf-rpki-table" YANG modules.
@@ -2294,7 +2294,7 @@ The 'reconnect-interval' leaf controls the behavior of implementations when a se
 
 The 'session-state' leaf provides visibility into the RTR session lifecycle and maps to the protocol sequences described in {{Section 8 of RFC8210}}. The 'idle' state indicates the session is down (no transport connection). The 'connect' state indicates the router is establishing the underlying transport session (TCP connection) but the RTR protocol has not yet started. The 'establish' state indicates the transport session is up and the RTR protocol has completed the initial handshake (Reset Query / Cache Response sequence). The 'exchange-incremental' state indicates the router is performing an incremental update (Serial Query / Cache Response sequence) to receive records that have changed since the last synchronization. The 'exchange-full' state indicates the router is performing a full update (Reset Query / Cache Response sequence) to receive all records from the cache server. These states allow operators to monitor the session lifecycle and troubleshoot issues by observing state transitions and their timing.
 
-The state leaves in the 'connection-data' container are intended to help operators correlate the sequence of events on an RTR session and to detect anomalies without having to inspect the wire. The 'last-serial-query' and 'last-reset-query' leafs record when a router last sent Serial Query and Reset Query PDUs, respectively; the 'last-update-sync' and 'last-full-sync' leafs record when the corresponding incremental (serial) and full (reset) synchronizations completed, i.e., when the End of Data PDU terminating such a synchronization was processed; and 'last-eod-received' records the last time any End of Data PDU was received. A synchronization is, therefore, in progress if the most recent serial or reset query is newer than the most recent sync completion, and is complete when the corresponding sync time (or 'last-eod-received') is up to date.
+The state leafs in the 'connection-data' container are intended to help operators correlate the sequence of events on an RTR session and to detect anomalies without having to inspect the wire. The 'last-serial-query' and 'last-reset-query' leafs record when a router last sent Serial Query and Reset Query PDUs, respectively; the 'last-update-sync' and 'last-full-sync' leafs record when the corresponding incremental (serial) and full (reset) synchronizations completed, i.e., when the End of Data PDU terminating such a synchronization was processed; and 'last-eod-received' records the last time any End of Data PDU was received. A synchronization is, therefore, in progress if the most recent serial or reset query is newer than the most recent sync completion, and is complete when the corresponding sync time (or 'last-eod-received') is up to date.
 
 These timestamps in the 'connection-data' container can be compared against the session timing parameters defined in {{Section 6 of RFC8210}} (and reflected in the 'refresh-interval', 'retry-interval', and 'expire-interval' leafs in the 'protocol-data' container) to detect anomalies. In particular, a session is stale if no new 'last-eod-received' has been observed within the configured 'refresh-interval'; if the data are not refreshed within the 'expire-interval', the protocol requires the router to stop using the cached data, so operators should treat the absence of a successful synchronization within that interval as an anomaly. Repeated connections or session transitions can be detected by watching 'flaps' and 'last-session-up-down'; an increasing flap count together with a recent 'last-connection-error' (and a non-empty 'error-reason') usually indicates a connectivity or configuration problem. 'last-config-change' can be used to correlate such events with recent configuration changes, and 'last-error' with protocol-level errors reported by the cache server.
 
@@ -2329,7 +2329,7 @@ rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:local-address
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:local-port
 
        A fixed source port number weakens TCP anti-spoofing; a used or
-       privileged port nuùber prevents the connection (DoS).
+       privileged port number prevents the connection (DoS).
 
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:enabled
 
@@ -2406,12 +2406,13 @@ rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:protocol-data
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:pdu-counters
 
        Reveals RTR protocol activity, which can expose partial or failed
-       synchronizations. Such information may be misused to infer reputation claims against an operator.
+       synchronizations. Such information may be misused to infer
+       reputation claims against an operator.
 
 rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:error-pdu-counters
 
-       Reveals which protocol errors occur, which can be used by unauthorized entities to
-       calibrate forged PDUs.
+       Reveals which protocol errors occur, which can be used by
+       unauthorized entities to calibrate forged PDUs.
 
 rt:routing/rpki-table:vrp-tables/rpki-table:vrp-table
 
@@ -2421,7 +2422,9 @@ rt:routing/rpki-table:vrp-tables/rpki-table:vrp-table
 
 rt:routing/rpki-table:router-key-tables/rpki-table:router-key-table
 
-       Exposes BGPsec keys and which ASes/routers are BGPsec-enabled. Revealing such information to unauthorized entities may be misused to mount attacks against these routers.
+       Exposes BGPsec keys and which ASes/routers are BGPsec-enabled.
+       Revealing such information to unauthorized entities may be misused
+       to mount attacks against these routers.
 
 rt:routing/rpki-table:aspa-tables/rpki-table:aspa-table
 
