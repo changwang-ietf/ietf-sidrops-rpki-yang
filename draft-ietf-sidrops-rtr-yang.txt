@@ -2237,10 +2237,10 @@ Table of Contents
 
    *  Organization: Juniper Networks (HPE).
 
-   *  Implementation: The following leaves/parameters in description are
+   *  Implementation: The following leafs/parameters in description are
       implemented.
 
-   *  Description: YANG model leaves that are supported:
+   *  Description: YANG model leafs that are supported:
 
       -  ietf-rpki-rtr.yang
 
@@ -2285,7 +2285,7 @@ Table of Contents
 
    *  Organization: New H3C Technologies.
 
-   *  Implementation: The following leaves/parameters in description are
+   *  Implementation: The following leafs/parameters in description are
       implemented.
 
    *  Description: "ietf-rpki-rtr" and "ietf-rpki-table" YANG modules
@@ -2383,7 +2383,7 @@ Table of Contents
    operators to monitor the session lifecycle and troubleshoot issues by
    observing state transitions and their timing.
 
-   The state leaves in the 'connection-data' container are intended to
+   The state leafs in the 'connection-data' container are intended to
    help operators correlate the sequence of events on an RTR session and
    to detect anomalies without having to inspect the wire.  The 'last-
    serial-query' and 'last-reset-query' leafs record when a router last
@@ -2467,7 +2467,7 @@ Table of Contents
    port
 
       A fixed source port number weakens TCP anti-spoofing; a used or
-      privileged port nuùber prevents the connection (DoS).
+      privileged port number prevents the connection (DoS).
 
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:enabled
 
@@ -2560,14 +2560,15 @@ Table of Contents
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:pdu-
    counters
 
-   Reveals RTR protocol activity, which can expose partial or failed
-   synchronizations. Such information may be misused to infer reputation claims against an operator.
+      Reveals RTR protocol activity, which can expose partial or failed
+      synchronizations. Such information may be misused to infer
+      reputation claims against an operator.
 
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:error-
    pdu-counters
 
-   Reveals which protocol errors occur, which can be used by unauthorized entities to
-   calibrate forged PDUs.
+      Reveals which protocol errors occur, which can be used by
+      unauthorized entities to calibrate forged PDUs.
 
    rt:routing/rpki-table:vrp-tables/rpki-table:vrp-table
 
@@ -2577,7 +2578,9 @@ Table of Contents
 
    rt:routing/rpki-table:router-key-tables/rpki-table:router-key-table
 
-   Exposes BGPsec keys and which ASes/routers are BGPsec-enabled. Revealing such information to unauthorized entities may be misused to mount attacks against these routers.
+      Exposes BGPsec keys and which ASes/routers are BGPsec-enabled.
+      Revealing such information to unauthorized entities may be misused
+      to mount attacks against these routers.
 
    rt:routing/rpki-table:aspa-tables/rpki-table:aspa-table
 
