@@ -5,7 +5,7 @@
 SIDR Operations                                                   Y. Liu
 Internet-Draft                                              China Mobile
 Intended status: Standards Track                                  C. Lin
-Expires: 25 June 2027                               New H3C Technologies
+Expires: 26 June 2027                               New H3C Technologies
                                                                   J. Roy
                                                                      HPE
                                                                  H. Wang
@@ -16,7 +16,7 @@ Expires: 25 June 2027                               New H3C Technologies
                                                          ZTE Corporation
                                                                    D. Ma
                                                                     ZDNS
-                                                        22 December 2026
+                                                        23 December 2026
 
 
    A YANG Data Model for Resource Public Key Infrastructure (RPKI) to
@@ -54,7 +54,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 25 June 2027.
+   This Internet-Draft will expire on 26 June 2027.
 
 Copyright Notice
 
@@ -172,8 +172,8 @@ Table of Contents
 
    The "ietf-rpki-rtr" and "ietf-rpki-table" YANG modules augment the
    core routing YANG module "ietf-routing" defined in [RFC8349].
-   Detailed descriptions of the augmentations are provided in
-   Section 4.1.1 and Section 5.1.1, respectively.
+   Detailed descriptions of the augmentations are provided in Sections
+   4.1.1 and 5.1.1, respectively.
 
    The "ietf-rpki-rtr" YANG module provides the methods for managing the
    RTR protocol.  It includes:
@@ -299,9 +299,8 @@ Table of Contents
 
    The data nodes for the list 'session' are described as follows:
 
-   'server-key':  Indicates the key used to identify this RPKI-RTR
-      session in the list.  By default, this references the server IP
-      address.
+   'server-key':  Indicates the key used to identify an RTR session in
+      the list.  By default, this references the server IP address.
 
    'server-address':  Indicates the IP address of the RPKI cache server.
 
@@ -329,8 +328,8 @@ Table of Contents
    'enable-authentication':  Indicates whether connection authentication
       is administratively enabled for the RTR session.
 
-   'authentication':  Indicates the information of connection
-      authentication for the RTR session, as shown in Figure 3.
+   'authentication':  Indicates the connection authentication parameters
+      for the RTR session, as shown in Figure 3.
 
    module: ietf-rpki-rtr
      augment /rt:routing/rt:control-plane-protocols
@@ -2320,24 +2319,23 @@ Table of Contents
    device-local extensions or a server-supplied name), without
    disturbing other parts of the model that depend on 'server-address'.
 
-   The 'server-address' leaf and 'server-port' together describe a
+   The 'server-address' and 'server-port' leafs together describe a
    connection to a cache server.  The 'local-address' and 'server-
-   address' leaves configure the two endpoints of a single TCP
-   connection to the RPKI cache server.  Because that connection can be
-   established only between endpoints of the same address family, these
-   two values should belong to the same address family (both IPv4 or
-   both IPv6), and implementations should verify the family match when a
-   session is configured and when the connection is (re)established.
-
-   If a session's 'local-address' and 'server-address' belong to
-   different address families, the connection cannot be established.
-   Such a mismatch should be treated as an anomaly: the implementation
-   should log the condition (and raise an alarm where supported) and
-   should not treat the session as operational until the configuration
-   is corrected.
+   address' leafs configure the two endpoints of a single TCP connection
+   to an RPKI cache server.  Because that connection can be established
+   only between endpoints of the same address family, these two
+   addresses should belong to the same address family (both IPv4 or both
+   IPv6), and implementations should verify the address family match
+   when a session is configured and when the connection is
+   (re)established.  If a session's 'local-address' and 'server-address'
+   belong to different address families, the connection cannot be
+   established.  Such a mismatch should be treated as an anomaly: the
+   implementation should log the condition (and raise an alarm where
+   supported) and should not treat the session as operational until the
+   configuration is corrected.
 
    The 'max-number', 'threshold-percentage', and 'over-threshold-action'
-   leaves (within 'vrp-limit' and 'aspa-limit') control how a session
+   leafs (within 'vrp-limit' and 'aspa-limit') control how a session
    reacts to an excessive number of received records.  When 'over-
    threshold-action' is set to 'alert-only', the implementation should
    generate an alert once the record count reaches the configured
@@ -2388,21 +2386,21 @@ Table of Contents
    The state leaves in the 'connection-data' container are intended to
    help operators correlate the sequence of events on an RTR session and
    to detect anomalies without having to inspect the wire.  The 'last-
-   serial-query' and 'last-reset-query' leaves record when the router
-   last sent Serial Query and Reset Query PDUs, respectively; the 'last-
-   update-sync' and 'last-full-sync' leaves record when the
-   corresponding incremental (serial) and full (reset) synchronizations
-   completed, i.e., when the End of Data PDU terminating such a
-   synchronization was processed; and 'last-eod-received' records the
-   last time any End of Data PDU was received.  A synchronization is
-   therefore in progress if the most recent serial or reset query is
-   newer than the most recent sync completion, and is complete when the
-   corresponding sync time (or 'last-eod-received') is up to date.
+   serial-query' and 'last-reset-query' leafs record when a router last
+   sent Serial Query and Reset Query PDUs, respectively; the 'last-
+   update-sync' and 'last-full-sync' leafs record when the corresponding
+   incremental (serial) and full (reset) synchronizations completed,
+   i.e., when the End of Data PDU terminating such a synchronization was
+   processed; and 'last-eod-received' records the last time any End of
+   Data PDU was received.  A synchronization is, therefore, in progress
+   if the most recent serial or reset query is newer than the most
+   recent sync completion, and is complete when the corresponding sync
+   time (or 'last-eod-received') is up to date.
 
    These timestamps in the 'connection-data' container can be compared
    against the session timing parameters defined in Section 6 of
    [RFC8210] (and reflected in the 'refresh-interval', 'retry-interval',
-   and 'expire-interval' leaves in the 'protocol-data' container) to
+   and 'expire-interval' leafs in the 'protocol-data' container) to
    detect anomalies.  In particular, a session is stale if no new 'last-
    eod-received' has been observed within the configured 'refresh-
    interval'; if the data are not refreshed within the 'expire-
@@ -2457,7 +2455,7 @@ Table of Contents
    port
 
       Points the connection at a non-RTR service: breaks the session or
-      enables a man-in-the-middle if the attacker listens on that port.
+      enables an on-path attack if the attacker listens on that port.
 
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:local-
    address
@@ -2468,8 +2466,8 @@ Table of Contents
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:local-
    port
 
-      A fixed source port weakens TCP anti-spoofing; a used or
-      privileged port prevents the connection (DoS).
+      A fixed source port number weakens TCP anti-spoofing; a used or
+      privileged port nuùber prevents the connection (DoS).
 
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:enabled
 
@@ -2562,14 +2560,14 @@ Table of Contents
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:pdu-
    counters
 
-      Reveals RTR protocol activity, which can expose partial or failed
-      synchronizations.
+   Reveals RTR protocol activity, which can expose partial or failed
+   synchronizations. Such information may be misused to infer reputation claims against an operator.
 
    rpki-rtr:rpki-rtr/rpki-rtr:sessions/rpki-rtr:session/rpki-rtr:error-
    pdu-counters
 
-      Reveals which protocol errors occur, which can be used to
-      calibrate forged PDUs.
+   Reveals which protocol errors occur, which can be used by unauthorized entities to
+   calibrate forged PDUs.
 
    rt:routing/rpki-table:vrp-tables/rpki-table:vrp-table
 
@@ -2579,7 +2577,7 @@ Table of Contents
 
    rt:routing/rpki-table:router-key-tables/rpki-table:router-key-table
 
-      Exposes BGPsec keys and which ASes/routers are BGPsec-enabled.
+   Exposes BGPsec keys and which ASes/routers are BGPsec-enabled. Revealing such information to unauthorized entities may be misused to mount attacks against these routers.
 
    rt:routing/rpki-table:aspa-tables/rpki-table:aspa-table
 
@@ -3484,8 +3482,8 @@ Acknowledgments
 
    Thanks to Mohamed Boucadair for the AD review.
 
-   Thanks to Italo Busi for the RTGDIR, and Joel Halpern for the GENART
-   IETF Last Call review.
+   Thanks to Italo Busi for the RTGDIR review and Joel Halpern for the
+   GENART review.
 
 Contributors
 
